@@ -1,6 +1,6 @@
 # Wildberries Analytics | Retail BI & Replenishment
 
-Учебный портфолио-проект: от генерации данных до интерактивного инструмента планирования закупок для бренда одежды на маркетплейсе. Проект создан применительно к требованиям вакансии Adam Frost; не связан с компанией или Wildberries и не использует их конфиденциальные данные и реальные API.
+Учебный портфолио-проект: от генерации данных до интерактивного инструмента планирования закупок для бренда одежды на маркетплейсе. Проект не связан с компанией или Wildberries и не использует их конфиденциальные данные и реальные API.
 
 **English summary:** An end-to-end retail analytics demo using Python, SQLite, SQL and Streamlit. It models SKU-level sales, returns, inventory, contribution profitability, data-quality checks and an adjustable inventory replenishment policy on reproducible synthetic data.
 
