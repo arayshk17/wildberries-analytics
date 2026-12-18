@@ -1,12 +1,16 @@
 name: Analytics tests
+# Run regression checks whenever commits are pushed or a pull request is opened.
 on: [push, pull_request]
 jobs:
   test:
+    # Use a clean Linux runner for repeatability.
     runs-on: ubuntu-latest
     steps:
+      # Check out source code and set up the declared Python interpreter.
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
+      # Install pinned dependency ranges, then discover and execute all test modules.
       - run: pip install -r requirements.txt
       - run: python -m unittest discover -s tests -v
