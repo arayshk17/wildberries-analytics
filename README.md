@@ -145,3 +145,18 @@ Tests verify row counts, quality checks, finance calculations, weighted margins,
 ## Portfolio pitch
 
 «Учебный end-to-end проект: Python → SQLite → SQL data mart → Streamlit. С помощью синтетических данных реализованы KPI, проверка качества, анализ SKU, расчёт рекомендуемого пополнения и выгрузки для менеджера. Показываю понимание гранулярности, бизнес-логики и валидации расчётов».
+
+## Reviewer guide / Как читать код
+
+The code now includes English explanations for the calculation rules, data grain, validation, expected outputs and test cases. Start with the schema and mart, then follow the data flow:
+
+1. `seed_data.py` — reproducible synthetic master/fact generation, stock movements, promotion and CSV export.
+2. `sql/schema.sql` and `sql/mart.sql` — keys, constraints, source-to-mart JOIN and variable-cost formulas.
+3. `analytics.py` — SQL filtering, weighted KPI aggregation, independent order-up-to replenishment logic and the nine quality controls.
+4. `sql/analysis.sql` — category profitability, stock turnover, latest stock, inventory continuity.
+5. `app.py` — Streamlit filters, cards, charts, recommendation table, exports and methodology.
+6. `tests/test_analytics.py` and `tests/test_app.py` — regression checks and UI interactions.
+7. [Data dictionary](docs/DATA_DICTIONARY.md) — field definitions, grains and units.
+8. [Interview guide](docs/INTERVIEW_RU.md) — Russian-language explanation and practice topics.
+
+The comments clarify decisions and assumptions, not basic syntax. All results are generated; there is no marketplace API integration or production deployment.
